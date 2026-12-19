@@ -1,0 +1,25 @@
+# 只发布 Godot 工程，保留本地旧原型
+/html-v1/
+/.godot/
+**/.godot/
+**/export_credentials.cfg
+**/.env
+**/.env.*
+*.sav
+*.sav.*
+*.log
+*.tmp
+*.bak
+*.pck
+*.exe
+*.zip
+*.tpz
+*.pfx
+*.p12
+*.key
+*.pem
+Thumbs.db
+Desktop.ini
+.DS_Store
+__pycache__/
+*.pyc

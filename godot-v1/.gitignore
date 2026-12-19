@@ -1,0 +1,6 @@
+.godot/
+delivery/*
+!delivery/.gdignore
+export_credentials.cfg
+*.tmp
+*.bak
