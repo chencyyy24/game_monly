@@ -64,9 +64,16 @@ try {
     $env:CAMPUS_SCREENSHOTS = $work
     $env:CAMPUS_FULL_HD = '0'
     if ($FullHD) { $env:CAMPUS_FULL_HD = '1' }
-    if (-not $packed -and -not (Test-Path -LiteralPath (Join-Path $project '.godot/imported'))) {
-        & $engineFile --headless --single-threaded-scene --path $project --import --log-file (Join-Path $work 'import.log')
-        if ($LASTEXITCODE -ne 0) { throw '工程导入失败' }
+    if (-not $packed) {
+        # 缓存存在时仍让 Godot 增量检查变动。部分贴图导入错误不会改变进程退出码。
+        $importLog = Join-Path $work 'import.log'
+        $importConsole = Join-Path $work 'import-console.txt'
+        Write-Host '检查工程资源导入'
+        & $engineFile --headless --single-threaded-scene --path $project --import --log-file $importLog *> $importConsole
+        if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $importLog) -or
+            (Select-String -LiteralPath $importLog,$importConsole -Pattern 'ERROR:|Unicode parsing error:' -Quiet)) {
+            throw "工程导入失败，请查看 $importLog 和 $importConsole"
+        }
     }
     Invoke-CampusCheck 'rules' '^CASES assertions=\d+ failures=0'
     Invoke-CampusCheck 'routes' '^ROUTES complete: 160 .* errors: 0'

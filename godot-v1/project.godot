@@ -22,6 +22,10 @@ window/stretch/mode="canvas_items"
 window/stretch/aspect="keep"
 window/size/initial_position_type=2
 
+[editor]
+; 32 位编辑器同时压缩多张大图时可能导入失败。逐张导入，不影响游戏运行时的加载。
+import/use_multiple_threads=false
+
 [gui]
 theme/default_font_multichannel_signed_distance_field=false
 

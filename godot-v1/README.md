@@ -47,7 +47,7 @@ $NSIS = 'C:\Program Files (x86)\NSIS\makensis.exe'
 .\tools\build-windows-x86.ps1 -Engine $Godot -MakeNSIS $NSIS
 ```
 
-以下命令使用 32 位 Godot 控制台程序。第一个测试源码，第二个只从导出文件加载游戏资源，附加 1080p 渲染、鼠标操作和截图检查。日志与测试存档使用独立临时目录。
+以下命令使用 32 位 Godot 控制台程序。第一个测试源码，第二个只从导出文件加载游戏资源，附加 1080p 渲染、鼠标操作和截图检查。日志与测试存档使用独立临时目录。工程默认逐张导入素材，降低 32 位编辑器首次压缩图片时的内存压力。安装版已包含导入后的资源。
 
 ```powershell
 $Godot32 = 'C:\Godot\Godot_v4.7.2-stable_win32_console.exe'
