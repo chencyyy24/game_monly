@@ -3,7 +3,7 @@ config_version=5
 
 [application]
 config/name="生活费是真的不够花"
-config/version="0.1.0"
+config/version="0.1.1"
 config/description="梧桐湾大学，南园307。随身一笔生活费，一起过完这28天。"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="WutongBay/Allowance"

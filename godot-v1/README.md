@@ -1,8 +1,10 @@
 # 生活费是真的不够花
 
-**月度试玩版 v0.1.0 · Windows x86 · 简体中文 · 单人离线**
+**月度试玩版 v0.1.1 · Windows x64 · 简体中文 · 单人离线**
 
-[下载 Windows x86 安装包](https://github.com/chencyyy24/game_monly/releases/latest/download/game_monly-win-x86-setup.exe)，双击运行，按中文向导安装后从开始菜单打开游戏。无需安装 Godot 或登录 Steam。安装包和校验文件位于 [GitHub Releases](https://github.com/chencyyy24/game_monly/releases)，源码压缩包不含 EXE。
+[下载 Windows x64 安装包](https://github.com/chencyyy24/game_monly/releases/latest/download/game_monly-win-x64-setup.exe)，按中文向导安装后从开始菜单打开「生活费是真的不够花 (x64)」。无需安装 Godot 或登录 Steam。安装包和校验文件位于 [GitHub Releases](https://github.com/chencyyy24/game_monly/releases)，源码压缩包不含 EXE。
+
+在同一 Windows 账户下，v0.1.1 会读取 v0.1.0 的存档。安装前请先关闭旧版，避免同时运行两个版本。卸载游戏会保留存档。
 
 [主菜单](docs/实机截图/主菜单.png) · [角色和预算](docs/实机截图/选择角色和预算.png) · [选早餐](docs/实机截图/选早餐.png) · [宿舍剧情](docs/实机截图/宿舍剧情.png) · [奶茶邀约](docs/实机截图/奶茶邀约.png) · [原创联动](docs/实机截图/原创联动.png) · [月末手帐](docs/实机截图/月末手帐.png) · [分类收支](docs/实机截图/分类收支.png)
 
@@ -37,22 +39,21 @@
 
 ## 工程和验收
 
-用 **Godot 4.7.2 标准版**导入 [project.godot](project.godot)，等待素材导入后按 F5。工程使用 GDScript 和兼容性渲染器，无外部插件。[导出预设](export_presets.cfg) 中的 `Windows x86` 对应 32 位版本，`Windows Desktop` 仍可导出本地 x64 单文件 `delivery/生活费是真的不够花.exe`。
+用 **Godot 4.7.2 标准版**导入 [project.godot](project.godot)，等待素材导入后按 F5。工程使用 GDScript 和兼容性渲染器，无外部插件。[Windows Desktop 预设](export_presets.cfg) 导出原生 x64 游戏，包含字体、插画和声音。
 
-为编辑器安装同版本的 Windows 导出模板，并准备 NSIS 3。在本目录打开 PowerShell，按实际安装位置修改下方路径。[打包脚本](tools/build-windows-x86.ps1) 会在临时目录导入资源、导出游戏，并通过 [中文安装向导脚本](tools/windows-x86.nsi) 生成安装包。也可加上 `-Template` 参数指定对应版本的 `windows_release_x86_32.exe`。打包会检查游戏和安装程序的 PE32 文件头，再将两者写入 `delivery`。
+准备与编辑器同版本的 Windows 导出模板和 [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads)。在本目录打开 PowerShell，按实际安装位置修改下方路径。[打包脚本](tools/build-windows.ps1) 在独立临时目录导入素材和导出游戏，通过 [中文安装向导脚本](tools/windows-x64.iss) 生成原生 64 位安装包。也可加上 `-Template` 参数指定同版本的 `windows_release_x86_64.exe`。脚本检查游戏和安装程序的 AMD64 与 PE32+ 文件头后，写入 `delivery/game_monly-win-x64.exe` 和 `delivery/game_monly-win-x64-setup.exe`。
 
 ```powershell
 $Godot = 'C:\Godot\Godot_v4.7.2-stable_win64_console.exe'
-$NSIS = 'C:\Program Files (x86)\NSIS\makensis.exe'
-.\tools\build-windows-x86.ps1 -Engine $Godot -MakeNSIS $NSIS
+$ISCC = 'C:\Program Files\Inno Setup 7\ISCC.exe'
+.\tools\build-windows.ps1 -Engine $Godot -ISCC $ISCC
 ```
 
-以下命令使用 32 位 Godot 控制台程序。第一个测试源码，第二个只从导出文件加载游戏资源，附加 1080p 渲染、鼠标操作和截图检查。日志与测试存档使用独立临时目录。工程默认逐张导入素材，降低 32 位编辑器首次压缩图片时的内存压力。安装版已包含导入后的资源。
+以下命令使用上面的 64 位 Godot 控制台程序。第一个测试源码，第二个只从导出文件加载游戏资源，附加 1080p 渲染、鼠标操作和截图检查。日志与测试存档使用独立临时目录。安装版已包含导入后的资源。
 
 ```powershell
-$Godot32 = 'C:\Godot\Godot_v4.7.2-stable_win32_console.exe'
-.\tools\verify.ps1 -Engine $Godot32
-.\tools\verify.ps1 -Engine $Godot32 -Build '.\delivery\game_monly-win-x86.exe' -FullHD
+.\tools\verify.ps1 -Engine $Godot
+.\tools\verify.ps1 -Engine $Godot -Build '.\delivery\game_monly-win-x64.exe' -FullHD
 ```
 
 [实施与验收](docs/实施与验收.md) 记录具体数值、剧情分工、验收范围和发行前仍需准备的内容。[美术原稿与提示词](docs/美术提示词.md) 记录每张图的来源与参考关系。[项目设计文档](../生活费是真的不够花.md) 和 [月度模式开发规划](../月度模式开发规划.md) 保留规则依据。
